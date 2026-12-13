@@ -1,0 +1,23 @@
+[
+ {
+  "uuid": "c1",
+  "name": "conversa ficticia",
+  "chat_messages": [
+   {
+    "sender": "human",
+    "created_at": "2026-04-01T09:00:00Z",
+    "text": "Pois bem. Me ajuda a escrever um e-mail ao cliente explicando o prazo do recurso, sem juridiquês, em frases curtas. Em termos práticos: ele precisa saber o que fazer até sexta e o que acontece se não fizer."
+   },
+   {
+    "sender": "assistant",
+    "created_at": "2026-04-01T09:00:05Z",
+    "text": "Certamente! Segue abaixo uma proposta abrangente e robusta..."
+   },
+   {
+    "sender": "human",
+    "created_at": "2026-04-01T09:01:00Z",
+    "text": "Não. Sem 'abrangente', sem 'robusta'. Eu escrevo seco: fato, prazo, o que ele faz. Requer, assim, nada de floreio, e assina só com meu nome e a OAB."
+   }
+  ]
+ }
+]

@@ -1,0 +1,12 @@
+{
+  "aceito": true,
+  "quando": "2026-12-12T13:00",
+  "fontes": [
+    "arquivos",
+    "claude-code",
+    "claude-export"
+  ],
+  "escopo": "só forma e tom",
+  "origem": "minhas_pecas",
+  "nota": "exemplo sintético"
+}

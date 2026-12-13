@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.estilo-juridico/
+trabalho*.jsonl
+*.raciocinio.txt
+.DS_Store
+*.holdout.jsonl

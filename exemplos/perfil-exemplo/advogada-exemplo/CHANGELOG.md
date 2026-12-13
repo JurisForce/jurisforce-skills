@@ -1,0 +1,1 @@
+- v0001 (AAAA-MM-DD): exemplo sintético a partir de exemplos/corpus-ficticio e exemplos/historico-ficticio; avisos do filtro: 0

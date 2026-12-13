@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "apelido": "advogada-exemplo",
+    "versao": "v0001",
+    "criado_em": "2026-12-12T00:00:00",
+    "esquema": 1,
+    "metricas_versao": 2
+  },
+  "perfil": {
+    "tom": "seco, direto e concreto; afirma sem adjetivar e deixa o documento falar",
+    "formalidade": 3,
+    "pessoaVerbal": "terceira",
+    "estrutura": [
+      {
+        "secao": "Fatos",
+        "funcao": "o que aconteceu, com a prova entre parênteses"
+      },
+      {
+        "secao": "Direito",
+        "funcao": "artigo e consequência para o caso, sem doutrina"
+      },
+      {
+        "secao": "Pedidos",
+        "funcao": "alíneas curtas, cada uma com um pedido"
+      }
+    ],
+    "abertura": "endereçamento em versal; qualificação curta; nome da ação em versal",
+    "fecho": "'Pede deferimento.' sozinho, sem 'Termos em que'; local e data por extenso; nome e inscrição",
+    "citacaoLei": "art. X do CDC, com sigla do código; parágrafo como 'art. X, § Y, do CDC'",
+    "citacaoJurisprudencia": "não cita nas peças de exemplo; quando citar, prefere referência curta entre parênteses",
+    "paragrafos": {
+      "tamanho": "curtos",
+      "usaTopicos": true,
+      "usaDestaques": false,
+      "observacao": "títulos numerados com algarismo e ponto"
+    },
+    "vocabulario": {
+      "preferir": [
+        "Pois bem.",
+        "Em termos práticos:",
+        "Requer, assim:"
+      ],
+      "evitar": [
+        "cumpre salientar",
+        "data venia",
+        "abrangente",
+        "robusto"
+      ]
+    },
+    "registros": {
+      "email": "mesma secura, sem fórmula forense, frases ainda mais curtas"
+    },
+    "observacoes": [
+      "abre parágrafo de virada com 'Pois bem.'",
+      "frases de duas a doze palavras alternadas com uma longa"
+    ],
+    "naoFazer": [
+      "não usa latim",
+      "não usa adjetivo de ênfase",
+      "não usa travessão"
+    ]
+  }
+}

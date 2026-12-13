@@ -1,0 +1,421 @@
+{
+ "versao": 4,
+ "nota": "Padrões de texto com cara de IA em PT-BR jurídico. peso: 3 = quase sempre IA ou erro; 2 = suspeito; 1 = só conta em excesso. categoria: chatbot, muleta, estrutura, formatacao, calco, juridico, juridiques. Ideias de fonte: guia 'Signs of AI writing' da Wikipedia (CC BY-SA, só a ideia) e leitura própria da JurisForce. Nenhum padrão foi copiado de código de terceiros. v4: 6 padrões novos de juridiquês e muleta, adverbios-enfase sem 'manifestamente', pergunta-resposta peso 1.",
+ "padroes": [
+  {
+   "id": "chatbot-servico",
+   "categoria": "chatbot",
+   "peso": 3,
+   "regex": "\\b(espero (que|ter) (isso|isto|este texto) (ajude|ajudado)|fico (à|a) disposição para (ajustar|adaptar)|se precisar de (mais|algum) (ajuste|ajuda)|posso (ajustar|adaptar|refinar) (o|a|esse|essa)|quer que eu)\\b",
+   "sugestao": "Apague. É fala de assistente, não da peça."
+  },
+  {
+   "id": "chatbot-abertura",
+   "categoria": "chatbot",
+   "peso": 3,
+   "regex": "(^|\\n)\\s*(claro|certamente|com certeza|ótima pergunta|excelente pergunta|perfeito)[!,.]",
+   "sugestao": "Apague a abertura de assistente."
+  },
+  {
+   "id": "chatbot-aqui-esta",
+   "categoria": "chatbot",
+   "peso": 3,
+   "regex": "\\b(aqui está|segue abaixo|abaixo segue|veja abaixo) (a|o|uma|um) (minuta|versão|proposta|peça|texto|sugestão)",
+   "sugestao": "Apague; entregue só o texto."
+  },
+  {
+   "id": "chatbot-modelo",
+   "categoria": "chatbot",
+   "peso": 3,
+   "regex": "\\bcomo (um|uma) (modelo de linguagem|inteligência artificial|IA)\\b",
+   "sugestao": "Apague."
+  },
+  {
+   "id": "placeholder",
+   "categoria": "chatbot",
+   "peso": 2,
+   "regex": "\\[(inserir|insira|preencher|completar|nome do|número do|data da)[^\\]]{0,40}\\]",
+   "sugestao": "Lacuna de modelo. Preencha com o dado do caso ou marque [CONFERIR] de propósito."
+  },
+  {
+   "id": "importante-ressaltar",
+   "categoria": "muleta",
+   "peso": 2,
+   "regex": "\\b(é|se faz|faz-se) (importante|fundamental|crucial|essencial|válido|relevante) (ressaltar|destacar|salientar|mencionar|notar|observar|frisar|pontuar|lembrar)\\b",
+   "sugestao": "Corte o anúncio e diga a coisa."
+  },
+  {
+   "id": "vale-ressaltar",
+   "categoria": "muleta",
+   "peso": 2,
+   "regex": "\\b(vale|convém|cumpre) (ressaltar|destacar|salientar|mencionar|notar|lembrar|pontuar)\\b",
+   "sugestao": "Corte o anúncio, a não ser que seja fórmula do autor (perfil)."
+  },
+  {
+   "id": "nesse-contexto",
+   "categoria": "muleta",
+   "peso": 1,
+   "regex": "\\b(nesse|neste) (contexto|cenário|sentido amplo)\\b|\\bno (cenário|contexto) atual\\b",
+   "sugestao": "Ligue as frases pelo conteúdo, não por rótulo."
+  },
+  {
+   "id": "papel-crucial",
+   "categoria": "muleta",
+   "peso": 2,
+   "regex": "\\b(desempenha|exerce|tem) (um )?papel (crucial|fundamental|essencial|central|vital|primordial)\\b",
+   "sugestao": "Diga o que a coisa faz no caso."
+  },
+  {
+   "id": "adjetivos-ia",
+   "categoria": "muleta",
+   "peso": 2,
+   "regex": "\\b(robust[oa]s?|abrangentes?|multifacetad[oa]s?|holístic[oa]s?|intrínsec[oa]s?|tapeçaria|panorama|jornada|ecossistema|sinergias?|alavancar|potencializar|navegar (pel[oa]s?|n[oa]s?) complexidades?|em constante evolução|mergulh(ar|amos) (n[oa]s?|em))\\b",
+   "sugestao": "Troque por palavra concreta do caso ou apague."
+  },
+  {
+   "id": "cada-vez-mais",
+   "categoria": "muleta",
+   "peso": 1,
+   "regex": "\\bcada vez mais\\b|\\bnos dias de hoje\\b|\\bem um mundo\\b",
+   "sugestao": "Generalidade sem fonte. Corte."
+  },
+  {
+   "id": "fica-claro",
+   "categoria": "muleta",
+   "peso": 2,
+   "regex": "\\b(fica|torna-se|resta) (claro|evidente|nítido|patente) que\\b|\\bé (evidente|inegável|indiscutível) que\\b",
+   "sugestao": "Mostre o fato que torna claro; não anuncie."
+  },
+  {
+   "id": "nao-apenas-mas-tambem",
+   "categoria": "estrutura",
+   "peso": 2,
+   "regex": "\\bnão (apenas|só|somente)\\b[^.;]{3,120}\\bmas (também|ainda|sim)\\b",
+   "sugestao": "Fórmula de IA. Diga as duas coisas em frases diretas."
+  },
+  {
+   "id": "nao-se-trata",
+   "categoria": "estrutura",
+   "peso": 1,
+   "regex": "\\bnão se trata (apenas |somente |só )?de\\b[^.;]{3,120}\\bmas (sim |também )?de\\b",
+   "sugestao": "Contraste fabricado quando ninguém alegou X. Se X é tese da outra parte, fica. Conta em série."
+  },
+  {
+   "id": "nao-e-x-e-y",
+   "categoria": "estrutura",
+   "peso": 2,
+   "regex": "\\bnão é (apenas |só )?[^.]{2,60}\\.\\s+É\\b",
+   "sugestao": "Contraste fabricado em duas frases. Afirme direto."
+  },
+  {
+   "id": "pergunta-resposta",
+   "categoria": "estrutura",
+   "peso": 1,
+   "regex": "\\?\\s+(A resposta|Simples|Significa|Não\\.|Sim\\.|É que)",
+   "sugestao": "Pergunta retórica respondida na hora. Em parecer pode ser técnica; em peça, transforme em afirmação."
+  },
+  {
+   "id": "fecho-resumo",
+   "categoria": "estrutura",
+   "peso": 1,
+   "regex": "(^|\\n)\\s*(em suma|em resumo|em conclusão|em última análise|por fim, mas não menos importante|resumindo)[,:]",
+   "sugestao": "Fecho que repete o que já foi dito. Em peça, termine no pedido."
+  },
+  {
+   "id": "alem-disso-abre",
+   "categoria": "estrutura",
+   "peso": 1,
+   "regex": "(^|\\n)\\s*(além disso|ademais|adicionalmente|outrossim),",
+   "sugestao": "Conta só em excesso: varie a ligação ou junte ao parágrafo anterior."
+  },
+  {
+   "id": "markdown-titulo",
+   "categoria": "formatacao",
+   "peso": 2,
+   "regex": "(^|\\n)#{1,6} ",
+   "sugestao": "Peça não tem # de markdown. Use o título como o autor usa."
+  },
+  {
+   "id": "emoji",
+   "categoria": "formatacao",
+   "peso": 3,
+   "regex": "[\\u2600-\\u27BF\\U0001F300-\\U0001FAFF]",
+   "sugestao": "Apague o emoji."
+  },
+  {
+   "id": "travessao",
+   "categoria": "formatacao",
+   "peso": 1,
+   "regex": "\\s—\\s|—",
+   "sugestao": "Travessão em excesso é marca de IA. Use vírgula, parênteses ou ponto."
+  },
+  {
+   "id": "seta-unicode",
+   "categoria": "formatacao",
+   "peso": 2,
+   "regex": "→|⇒|✓|✔",
+   "sugestao": "Símbolo de chat. Escreva por extenso."
+  },
+  {
+   "id": "calco-enderecar",
+   "categoria": "calco",
+   "peso": 2,
+   "regex": "\\bendereç(ar|ou|ando|ado|ada)\\b (a|o|essa|esse|esta|este|tal) (questão|problema|ponto|tema|demanda)",
+   "sugestao": "Calque do inglês 'address'. Use 'tratar', 'enfrentar', 'resolver'."
+  },
+  {
+   "id": "calco-varios",
+   "categoria": "calco",
+   "peso": 1,
+   "regex": "\\b(no final do dia|faz sentido|performar|impactar (positiva|negativa)mente|suportar (a tese|o pedido)|aplicar para (o|a) (vaga|cargo|benefício))\\b",
+   "sugestao": "Calque do inglês. Use a forma portuguesa."
+  },
+  {
+   "id": "jurisprudencia-generica",
+   "categoria": "juridico",
+   "peso": 3,
+   "regex": "\\b(conforme|segundo|consoante|na linha d[ao]) (a )?(pacífica|remansosa|consolidada|firme|iterativa|reiterada|majoritária) (jurisprudência|entendimento|orientação)\\b(?![^.]{0,120}((?-i:REsp|AREsp|HC|RE\\s|Súmula|Tema|Ap\\.|Apelação|AgInt|AgRg)|\\d{3}|\\[CONFERIR))",
+   "sugestao": "Jurisprudência sem julgado identificado: cite o precedente verificado ou tire. Marque [CONFERIR]."
+  },
+  {
+   "id": "doutrina-generica",
+   "categoria": "juridico",
+   "peso": 2,
+   "regex": "\\b(a doutrina (majoritária|especializada|é pacífica)|como ensina a (melhor )?doutrina)\\b(?![^.]{0,80}\\()",
+   "sugestao": "Doutrina sem autor e obra. Cite ou corte."
+  },
+  {
+   "id": "julgado-sem-dados",
+   "categoria": "juridico",
+   "peso": 2,
+   "regex": "(?-i:\\b(REsp|AREsp|HC|RHC|RE|ARE|AgInt|AgRg))\\s*(n[º°.]?\\s*)?\\d[\\d.]*(?![^)\\n]{0,80}(Rel\\.|Relator|j\\.|julgado|DJe|Turma))",
+   "sugestao": "Julgado sem relator, órgão ou data. Confira na fonte antes de protocolar [CONFERIR]."
+  },
+  {
+   "id": "excelentissimo-no-corpo",
+   "categoria": "juridico",
+   "peso": 1,
+   "regex": "\\n[^\\n]{20,}\\b(EXCELENTÍSSIMO|EXCELENTÍSSIMA)\\b",
+   "sugestao": "Caixa alta de endereçamento no meio do texto."
+  },
+  {
+   "id": "adverbios-enfase",
+   "categoria": "juridiques",
+   "peso": 1,
+   "regex": "\\b(flagrantemente|absolutamente|totalmente|completamente|inequivocamente|indubitavelmente|cristalinamente|verdadeiramente|profundamente|extremamente)\\b",
+   "sugestao": "Ênfase vazia em excesso. Deixe o fato falar. ('manifestamente' saiu da lista: é termo do CPC.)"
+  },
+  {
+   "id": "clara-e-inequivoca",
+   "categoria": "juridiques",
+   "peso": 1,
+   "regex": "\\b(de forma|de maneira|de modo) (clara|cristalina|inequívoca|indubitável)( e (inequívoca|indubitável|cristalina))?\\b",
+   "sugestao": "Adjetivação vazia. Corte."
+  },
+  {
+   "id": "preambulo-forense",
+   "categoria": "muleta",
+   "peso": 1,
+   "regex": "\\b(cumpre (esclarecer|salientar|ressaltar|destacar|registrar)|insta (salientar|ressaltar|destacar)|cabe (ressaltar|salientar|destacar|registrar)|impende (destacar|ressaltar|salientar)|urge (salientar|destacar))\\b",
+   "sugestao": "Anúncio antes da afirmação. Um isolado passa; em série, corte e afirme direto."
+  },
+  {
+   "id": "no-que-tange",
+   "categoria": "muleta",
+   "peso": 1,
+   "regex": "\\b(no que tange|no tocante)\\b",
+   "sugestao": "Normal no foro; em excesso, troque por 'sobre', 'quanto a' ou reescreva."
+  },
+  {
+   "id": "deixis-vaga",
+   "categoria": "muleta",
+   "peso": 2,
+   "regex": "\\b(hodiernamente|nos dias (atuais|de hoje)|na atualidade|em tempos (recentes|modernos)|em um cenário (cada vez mais|de))\\b",
+   "sugestao": "Abertura vaga. Ancore em fato e data do caso ou corte."
+  },
+  {
+   "id": "gerundio-fecho",
+   "categoria": "estrutura",
+   "peso": 2,
+   "regex": ",\\s+(demonstrando|evidenciando|comprovando|reforçando|garantindo|ressaltando|revelando|evidenciando|corroborando|denotando)\\b[^.;]{0,120}[.;]",
+   "sugestao": "Gerúndio de fechamento que só comenta a frase. Corte ou vire afirmação com fonte."
+  },
+  {
+   "id": "verbo-pomposo",
+   "categoria": "estrutura",
+   "peso": 2,
+   "regex": "\\b(configura-se como|consubstancia-se em|caracteriza-se (como|por)|apresenta-se como|revela-se como|traduz-se em|materializa-se em)\\b",
+   "sugestao": "Troque por 'é', 'são', 'tem'."
+  },
+  {
+   "id": "qualificadores",
+   "categoria": "estrutura",
+   "peso": 1,
+   "regex": "\\b(aparentemente|em tese|salvo melhor juízo|eventualmente|possivelmente)\\b[^.]{0,60}\\b(aparentemente|em tese|salvo melhor juízo|eventualmente|possivelmente|poderia)\\b",
+   "sugestao": "Ressalvas empilhadas. Em parecer e defesa eventual pode ser técnica; em série, fique com uma."
+  },
+  {
+   "id": "diante-do-exposto",
+   "categoria": "estrutura",
+   "peso": 1,
+   "regex": "\\b(diante do exposto|ante o exposto|pelo exposto|diante disso|isto posto)\\b",
+   "sugestao": "Fórmula do fecho. Conta só se aparece ao fim de cada tópico (3+ vezes)."
+  },
+  {
+   "id": "chatbot-conforme-solicitado",
+   "categoria": "chatbot",
+   "peso": 3,
+   "regex": "\\b(conforme solicitado|como você pediu|até a data do meu (conhecimento|treinamento)|meu conhecimento vai até)\\b",
+   "sugestao": "Rastro de conversa com a IA. Apague."
+  },
+  {
+   "id": "linha-decorativa",
+   "categoria": "formatacao",
+   "peso": 2,
+   "regex": "(^|\\n)\\s*(-{3,}|\\*{3,}|_{3,})\\s*(\\n|$)",
+   "sugestao": "Linha decorativa de markdown. Tire da peça."
+  },
+  {
+   "id": "title-case",
+   "categoria": "formatacao",
+   "peso": 1,
+   "regex": "(?-i:(^|\\n)\\s*(?:[IVX]+[.)–-]|\\d+[.)])?\\s*(?:D[aoe]s?\\s+)?[A-ZÀ-Ý][a-zà-ÿ]+(?:\\s+(?:De|Da|Do|Das|Dos|E|[A-ZÀ-Ý][a-zà-ÿ]+)){2,}\\s*(\\n|$))",
+   "sugestao": "Título com Cada Palavra Maiúscula é hábito do inglês. Use versal (DOS FATOS) ou só a inicial, como o autor faz."
+  },
+  {
+   "id": "legislacao-generica",
+   "categoria": "juridico",
+   "peso": 2,
+   "regex": "\\b(?:à luz|nos termos|em consonância com|conforme|segundo)\\s+(?:d?[ao]s?\\s+)?(?:legislação\\s+(?:vigente|aplicável|pátria|brasileira|pertinente|consumerista|civil|trabalhista)|ordenamento\\s+jurídico(?:\\s+pátrio|\\s+brasileiro)?)\\b(?![^.]{0,120}\\b(?:art(?:igo)?s?\\.?\\s*\\d+|Lei\\s+(?:n[º°.]?\\s*)?\\d+|Súmula|(?-i:CF|CPC|CC|CDC|CLT|CTN|CP|CPP))\\b)",
+   "sugestao": "Norma sem dispositivo. Cite o artigo do caso ou marque [CONFERIR]."
+  },
+  {
+   "id": "principio-muleta",
+   "categoria": "juridico",
+   "peso": 1,
+   "regex": "\\b(?:corolário\\s+(?:lógico\\s+)?d[ao]|à\\s+luz\\s+d[ao]s?\\s+princípios?\\s+d[aeo]|sob\\s+o\\s+prisma\\s+d[ao]s?\\s+princípios?\\s+d[aeo]|em\\s+(?:estrita\\s+)?observância\\s+a(?:o|os)\\s+princípios?\\s+d[aeo])\\s+(?:boa[- ]fé|razoabilidade|proporcionalidade|segurança\\s+jurídica|dignidade\\s+da\\s+pessoa\\s+humana|vedação\\s+ao\\s+enriquecimento|função\\s+social)",
+   "sugestao": "Princípio como enfeite. Se é a tese, ligue ao fato e à regra; se não, corte."
+  },
+  {
+   "id": "definicao-enciclopedica",
+   "categoria": "estrutura",
+   "peso": 2,
+   "regex": "(?:^|\\n)\\s*(?:[OA]s?\\s+)?(?:responsabilidade\\s+civil|dano\\s+moral|boa[- ]fé\\s+objetiva|tutela\\s+de\\s+urgência|prescrição|decadência|ônus\\s+da\\s+prova|devido\\s+processo\\s+legal)\\s+(?:consiste\\s+em|configura-se\\s+como|é\\s+(?:um\\s+instituto|uma\\s+garantia|o\\s+dever|a\\s+obrigação|aquele\\s+que)|tem\\s+como\\s+(?:objetivo|finalidade|escopo))\\b",
+   "sugestao": "Verbete didático para o juiz. Vá direto ao caso (em parecer para leigo pode ficar)."
+  },
+  {
+   "id": "negrito-rotulo-lista",
+   "categoria": "formatacao",
+   "peso": 2,
+   "regex": "(?:^|\\n)\\s*(?:[-•*]|\\d+[.)])?\\s*\\*\\*[^*\\n]{3,60}:\\*\\*\\s+",
+   "sugestao": "Item com rótulo em negrito é formato de chat. Escreva o parágrafo."
+  },
+  {
+   "id": "sequencia-didatica",
+   "categoria": "estrutura",
+   "peso": 1,
+   "regex": "(?:^|\\n)\\s*(?:em\\s+(?:primeiro|segundo|terceiro)\\s+lugar|primeiramente|por\\s+outro\\s+lado|de\\s+outro\\s+lado|por\\s+fim),",
+   "sugestao": "Enumeração escolar. Conta em série."
+  },
+  {
+   "id": "calco-juridico",
+   "categoria": "calco",
+   "peso": 2,
+   "regex": "\\b(?:lançar\\s+luz\\s+sobre|pedra\\s+angular|fator[- ]chave|em\\s+boa[- ]fé|equilíbrio\\s+delicado)\\b",
+   "sugestao": "Calque do inglês ('shed light', 'cornerstone', 'in good faith' = 'de boa-fé')."
+  },
+  {
+   "id": "meta-discurso-peca",
+   "categoria": "muleta",
+   "peso": 2,
+   "regex": "\\b(?:a\\s+presente\\s+(?:peça|petição|manifestação|inicial|contestação|impugnação)\\s+tem\\s+(?:como|por)\\s+(?:objetivo|escopo|finalidade)\\s+(?:demonstrar|esclarecer|comprovar|expor)|passa-se\\s+a\\s+(?:analisar|expor|demonstrar)\\s+(?:pormenorizadamente|detalhadamente)|ao\\s+longo\\s+dest[ae]\\s+(?:peça|manifestação|tópico))\\b",
+   "sugestao": "A peça anunciando a si mesma. Comece pelo fato."
+  },
+  {
+   "id": "fecho-moralizante",
+   "categoria": "juridico",
+   "peso": 1,
+   "regex": "\\b(?:em\\s+nome\\s+da\\s+(?:justiça|segurança\\s+jurídica|pacificação\\s+social)|garantindo\\s+a\\s+efetividade\\s+da\\s+tutela\\s+jurisdicional|sob\\s+pena\\s+de\\s+(?:premiar|chancelar|legitimar)\\s+a\\s+(?:torpeza|inadimplência|desídia|ilegalidade))\\b",
+   "sugestao": "Fecho grandiloquente. Termine no pedido."
+  },
+  {
+   "id": "prova-anexa-vaga",
+   "categoria": "juridico",
+   "peso": 2,
+   "regex": "\\b(?:conforme\\s+(?:se\\s+(?:depreende|verifica|extr[aá]i)\\s+d[ao]s?\\s+)?document(?:ação|os)\\s+(?:acostad[ao]s?|anex[ao]s?|juntad[ao]s?)|como\\s+se\\s+vê\\s+dos\\s+autos)\\b(?![^.]{0,80}\\b(?:Docs?|fls?|Id|evento|anexo)\\b\\.?\\s*\\d+)",
+   "sugestao": "Prova sem identificador. Aponte o Doc./Id./fls. ou marque [CONFERIR]."
+  },
+  {
+   "id": "superlativo-de-importancia",
+   "categoria": "juridiques",
+   "peso": 2,
+   "origem": "deepseek",
+   "regex": "\\bde (suma|fundamental|extrema|vital|capital) (import[âa]ncia|relev[âa]ncia)\\b|\\bassume (contornos|relevo) (especiais?|de)\\b",
+   "sugestao": "Diga por que importa, com o fato. 'De suma importância' não prova nada."
+  },
+  {
+   "id": "dupla-negacao-enfatica",
+   "categoria": "juridiques",
+   "peso": 2,
+   "origem": "deepseek",
+   "regex": "\\bn[ãa]o h[áa] como (negar|olvidar|desconsiderar|ignorar)\\b|\\b[ée] imposs[íi]vel n[ãa]o (reconhecer|notar|perceber)\\b",
+   "sugestao": "Afirme direto: 'A ré foi notificada (Doc. 4)'."
+  },
+  {
+   "id": "metafora-de-percurso",
+   "categoria": "muleta",
+   "peso": 2,
+   "origem": "deepseek",
+   "regex": "\\b(ao longo d[aoe]|em toda a) (sua )?(trajet[óo]ria|jornada|caminhada|percurso)\\b",
+   "sugestao": "Metáfora de caminho. Troque pelo período e pelo fato."
+  },
+  {
+   "id": "ponte-anunciada",
+   "categoria": "muleta",
+   "peso": 1,
+   "origem": "deepseek",
+   "regex": "\\b(passemos (agora )?(a|ao|à)|analisemos|cumpre (agora )?analisar|importa (agora )?examinar)\\b",
+   "sugestao": "Frase que só anuncia o que vem. Em série, corte e entre no ponto. ('Vejamos' ficou de fora: é comum em peça humana.)"
+  },
+  {
+   "id": "fecho-consolidatorio",
+   "categoria": "juridiques",
+   "peso": 1,
+   "origem": "deepseek",
+   "regex": "\\b(resta|ficam?|mostra-se|demonstra-se) (sobejamente |plenamente |cabalmente )?(evidenciad|consolidad|imperios|inquestion[áa]vel)[oa]?s?\\b",
+   "sugestao": "Fecho que só afirma que está provado. 'Resta demonstrado' é fórmula real: só conta em série."
+  },
+  {
+   "id": "nominalizacao-em-cadeia",
+   "categoria": "juridiques",
+   "peso": 1,
+   "origem": "deepseek",
+   "regex": "\\b(a|da|na|uma) (realiza|implementa|efetiva|promo|consecu|materializa)[çc][ãa]o d[aeo]s?\\b",
+   "sugestao": "Substantivo no lugar do verbo ('a realização do pagamento'). Use o verbo: 'pagou'."
+  }
+ ],
+ "metricas": {
+  "travessao_por_mil_max": 2.0,
+  "negrito_por_mil_max": 6.0,
+  "topicos_por_mil_max": 15.0,
+  "variacao_frase_min": 0.35,
+  "triades_por_mil_max": 4.0,
+  "alem_disso_por_mil_max": 3.0,
+  "periodo_max_palavras": 60,
+  "designacoes_parte_max": 2,
+  "diante_do_exposto_max": 2,
+  "pisos_com_perfil": {
+   "travessao_por_mil_max": 0.5,
+   "negrito_por_mil_max": 1.0,
+   "topicos_por_mil_max": 3.0
+  }
+ },
+ "nao_e_sinal": [
+  "gramática correta e registro formal",
+  "fórmulas forenses do gênero: 'Termos em que pede deferimento', 'Excelentíssimo Senhor Doutor Juiz', 'Requer', 'Nestes termos' (uma vez, no lugar certo)",
+  "latinismos usuais do foro",
+  "títulos de seção em versal (DOS FATOS, DO DIREITO)",
+  "variante do português (PT-PT, regionalismo)",
+  "o que está em vocabulario.preferir do perfil do autor"
+ ]
+}
